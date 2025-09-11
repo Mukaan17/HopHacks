@@ -1,0 +1,66 @@
+<!-- 
+  @Author: Mukhil Sundararaj
+  @Date:   2025-09-11 14:29:22
+  @Last Modified by:   Mukhil Sundararaj
+  @Last Modified time: 2025-09-11 14:55:15
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-Powered Resume Reviewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1" />
+</head>
+<body>
+    <header class="app-header">
+        <h1>AI-Powered Resume Reviewer</h1>
+        <p>Paste your resume and job description to get a match score and keyword insights.</p>
+    </header>
+
+    <main class="container">
+        <section class="inputs">
+            <div class="input-group">
+                <label for="resume-input">Resume Text</label>
+                <textarea id="resume-input" placeholder="Paste your resume text here..." rows="12"></textarea>
+                <div class="file-upload">
+                    <label for="resume-file" class="file-label">Or upload PDF:</label>
+                    <input type="file" id="resume-file" accept=".pdf" class="file-input">
+                    <span id="resume-filename" class="file-name"></span>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="jd-input">Job Description</label>
+                <textarea id="jd-input" placeholder="Paste the job description here..." rows="12"></textarea>
+                <div class="file-upload">
+                    <label for="jd-file" class="file-label">Or upload PDF:</label>
+                    <input type="file" id="jd-file" accept=".pdf" class="file-input">
+                    <span id="jd-filename" class="file-name"></span>
+                </div>
+            </div>
+        </section>
+
+        <div class="actions">
+            <button id="analyze-btn">Analyze Match</button>
+        </div>
+
+        <section id="results-container" class="results" aria-live="polite"></section>
+    </main>
+
+    <footer class="app-footer">
+        <small>Built with Flask, spaCy, and vanilla JS.</small>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}?v=1" defer></script>
+    <script>
+        // Optional: Focus the resume input on load for convenience
+        window.addEventListener('DOMContentLoaded', () => {
+            const resumeInput = document.getElementById('resume-input');
+            if (resumeInput) resumeInput.focus();
+        });
+    </script>
+    
+</body>
+</html>
+
+
